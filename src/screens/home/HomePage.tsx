@@ -18,9 +18,9 @@ const HomePage = () => {
                 </p>
 
                 <img
-                    className="w-72 mx-auto my-10 drop-shadow-[0_0_20px_#22c55e]"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Rick_and_Morty.svg/2560px-Rick_and_Morty.svg.png"
-                    alt="Rick and Morty logo"
+                    src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Rick_and_Morty.svg"
+                    alt="Rick & Morty Explorer Logo"
+                    className="h-32 md:h-40 mx-auto object-contain my-8"
                 />
 
                 <Link

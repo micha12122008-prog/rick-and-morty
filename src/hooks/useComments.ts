@@ -1,18 +1,18 @@
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/lib/supabase";
+
+const API_URL = "http://63.181.203.37/api/comments";
 
 export const useComments = (characterId: number) => {
     return useQuery({
         queryKey: ["comments", characterId],
         queryFn: async () => {
-            const { data, error } = await supabase
-                .from("comments")
-                .select("*")
-                .eq("character_id", characterId)
-                .order("created_at", { ascending: false });
+            const response = await fetch(`${API_URL}/${characterId}`);
 
-            if (error) throw error;
-            return data;
+            if (!response.ok) {
+                throw new Error("Помилка при завантаженні коментарів");
+            }
+
+            return response.json();
         }
     });
 };
